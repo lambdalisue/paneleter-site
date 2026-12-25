@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  /** `<name>-light.png` and `<name>-dark.png` in src/assets/screenshots. */
+  name: string;
+  alt: string;
+}
+const { name, alt } = Astro.props;
+const pictures = import.meta.glob<{ default: ImageMetadata }>("../assets/screenshots/*.png", {
+  eager: true,
+});
+const themes = ["light", "dark"].map((theme) => ({
+  theme,
+  src: pictures[`../assets/screenshots/${name}-${theme}.png`].default,
+}));
+---
+
+{
+  themes.map(({ theme, src }) => (
+    <Image
+      class={`shot on-${theme}`}
+      src={src}
+      alt={alt}
+      widths={[640, 960, 1440, 1920]}
+      sizes="(max-width: 60rem) 100vw, 60rem"
+    />
+  ))
+}
+
+<style is:global>
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 1px #0008) drop-shadow(0 1.25rem 2rem #080d1433);
+  }
+  :root[data-theme="light"] .shot.on-dark,
+  :root[data-theme="dark"] .shot.on-light {
+    display: none;
+  }
+</style>

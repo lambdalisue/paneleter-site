@@ -1,0 +1,16 @@
+@import "@fontsource-variable/anybody/wdth.css";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/martian-mono/wdth.css";
+
+:root {
+  --font-display: "Anybody Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-code: "Martian Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* From assets/macos/icon.svg and the default placement borders: orange is a
+     window in its panel, blue the one with the focus. */
+  --placed: #ff9e14;
+  --focused: #00a6ff;
+  --tile: #1a2230;
+  --ink: #080d14;
+}

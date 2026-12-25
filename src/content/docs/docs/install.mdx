@@ -1,0 +1,59 @@
+---
+title: Install
+description: Install Paneleter on a Mac with Apple silicon, allow it to move windows, start it at login and keep it up to date.
+---
+
+import { Code } from "@astrojs/starlight/components";
+import { commandLine, unpack } from "../../../install.ts";
+
+Paneleter runs on Macs with Apple silicon.
+
+## The app
+
+Download the [latest release](https://github.com/lambdalisue/paneleter/releases/latest) and unpack it to the Applications folder in your home folder:
+
+<Code code={unpack} lang="sh" />
+
+The app is signed with its author's own certificate and not notarized by Apple, so macOS quarantines the download. The last command clears that. Each release also has the SHA-256 checksum of the archive.
+
+## The command line tool
+
+The app contains the `paneleter` program. Link it to a folder on your `PATH`:
+
+<Code code={commandLine} lang="sh" />
+
+## Starter settings
+
+Create the settings files, with a set of [hotkeys](/docs/hotkeys/) to begin with. Without them Paneleter has no hotkeys. Files you already have are kept.
+
+```sh
+paneleter config init
+```
+
+## Allow it to move windows
+
+Open the app:
+
+```sh
+open ~/Applications/Paneleter.app
+```
+
+It has no Dock icon and no window, only an item in the menu bar. macOS lets an app move other windows only with your permission: turn on Paneleter in System Settings, under Privacy & Security, Accessibility. The **General** page of Paneleter's settings shows whether the permission is there and opens that page of System Settings.
+
+Check everything at once with:
+
+```sh
+paneleter doctor
+```
+
+## Start at login
+
+Choose **Settings…** in the menu bar item and turn on **Open at login**.
+
+## Update
+
+Quit Paneleter from the menu bar item, remove the app and install the new release the same way. Your settings and snapshots are kept elsewhere and stay, and so does the Accessibility permission, because every release is signed with the same certificate.
+
+## Build it yourself
+
+[The repository's README](https://github.com/lambdalisue/paneleter#readme) explains how to build Paneleter from source.

@@ -1,0 +1,9 @@
+/node_modules
+/dist
+/.astro
+# Taken from the latest release of Paneleter: scripts/fetch-paneleter.ts and
+# src/reference.ts.
+/.paneleter.git
+/src/assets/icon.svg
+/src/content/docs/docs/concept.md
+/src/content/docs/docs/reference/

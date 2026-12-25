@@ -1,0 +1,60 @@
+---
+title: Placing windows
+description: Place, move, swap, stack and release windows with the keyboard or the mouse, on one display or several.
+---
+
+import Screen from "../../../components/Screen.astro";
+import "../../../styles/screen.css";
+
+The hotkeys on this page are the starter ones. Each runs a [command](/docs/reference/cli/) that you can bind to other keys or run in a terminal.
+
+## With the keyboard
+
+Hold <kbd>Alt</kbd> and look at the panel you want: it lists the hotkeys that focus it, move the window there and swap with the window there.
+
+- <kbd>Ctrl</kbd> <kbd>Alt</kbd> and a panel's number sends the window to that panel.
+- <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> sends it to the panel beside its own. Empty panels count.
+- <kbd>Alt</kbd> <kbd>Shift</kbd> with the same keys exchanges two windows. With no window that way, it moves.
+
+Moving focus skips empty panels and goes to the nearest window that way.
+
+On layouts with two rows, panels are also named after the keys above the arrow keys on a full-size keyboard, by position. <kbd>Alt</kbd> <kbd>PageUp</kbd> focuses the top right panel, whether the layout has two columns or three.
+
+## With the mouse
+
+Hold <kbd>Alt</kbd> and drag a window from anywhere inside it. You can also start dragging by the title bar and press <kbd>Alt</kbd> on the way. The window goes to the panel under the pointer if <kbd>Alt</kbd> is still down when you release the button, on any display.
+
+Release <kbd>Alt</kbd> first and the drag is an ordinary one.
+
+:::note
+macOS has its own tiling while you drag a title bar with Option held. Turn it off in System Settings, under Desktop & Dock, if it gets in the way. Dragging from inside the window is not affected.
+:::
+
+## Several windows in one panel
+
+<Screen
+  family="standard"
+  windows={[["notes", 1], ["chat", 1], ["browser", 1], ["editor", 2]]}
+  focused="browser"
+  label="Three windows stacked in the left column, each a step further right and down, with an editor to the right."
+/>
+
+Windows in one panel stand a step apart, so that you can see and click each of them. <kbd>Alt</kbd> <kbd>N</kbd> and <kbd>Alt</kbd> <kbd>P</kbd> go to the next and the previous one, in the order you placed them. Bringing one to the front moves none of them.
+
+## Several displays
+
+<kbd>Alt</kbd> and an arrow key focuses the display that way. <kbd>Ctrl</kbd> <kbd>Alt</kbd> and an arrow key sends the window there.
+
+Moving focus with <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> continues to the next display at the edge; moving windows does not. [Both can be changed](/docs/reference/layout-file/#navigation).
+
+## Spaces
+
+Each Space has its own windows in the panels. Paneleter never switches Spaces.
+
+## Release a window
+
+<kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Return</kbd> puts a placed window back where it was before you placed it. Moving or resizing it by hand releases it where it is.
+
+## Pause
+
+**Pause Paneleter** in the menu bar item stops it from moving windows and gives every hotkey back to your applications. **Resume Paneleter** returns the windows to their panels.

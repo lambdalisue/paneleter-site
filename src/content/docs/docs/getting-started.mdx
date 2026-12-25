@@ -1,0 +1,50 @@
+---
+title: Getting started
+description: Place your first windows with Paneleter, move between them and let them go again.
+---
+
+import Screen from "../../../components/Screen.astro";
+import "../../../styles/screen.css";
+
+This page assumes that Paneleter is [installed](/docs/install/) with its starter settings, and that a few windows are open.
+
+## See the panels
+
+Hold <kbd>Alt</kbd>. The panels of the display under the pointer appear, each with its number, its name and the hotkeys that lead to it. Let go and they disappear.
+
+## Place a window
+
+Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Return</kbd>. The window you are working in goes to the panel its center is in, and gets a blue border.
+
+Focus another window, hold <kbd>Alt</kbd> and drag it from anywhere inside it. The panel under the pointer lights up. Release the mouse button first, then <kbd>Alt</kbd>, and the window goes there.
+
+<Screen
+  family="standard"
+  windows={[["browser", 1], ["editor", 2], ["terminal", 4]]}
+  focused="browser"
+  label="A browser covering the left column, with an editor and a terminal in the right column."
+/>
+
+The browser here is in panel 1. Nothing is in panel 3 below it, so it covers both. Placing a window in panel 3 gives that space back.
+
+## Move around
+
+| Hold | With <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> |
+| --- | --- |
+| <kbd>Alt</kbd> | Focus the window to the left, below, above, to the right |
+| <kbd>Ctrl</kbd> <kbd>Alt</kbd> | Move the window that way |
+| <kbd>Alt</kbd> <kbd>Shift</kbd> | Swap it with the window that way |
+
+## Try another layout
+
+Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd>. Wide and regular displays have several layouts, and this goes to the next one. The windows keep to the panels they were in.
+
+## Let a window go
+
+Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Return</kbd> on a placed window. It returns to the size and place it had before. Dragging it without <kbd>Alt</kbd>, or resizing it, also releases it and leaves it where you put it.
+
+## Next
+
+- [Placing windows](/docs/windows/) covers stacks, several displays and dragging in full.
+- [Hotkeys](/docs/hotkeys/) lists every starter hotkey and how to change them.
+- [Layouts and displays](/docs/layouts/) shows how to make a layout of your own.

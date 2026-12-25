@@ -1,0 +1,59 @@
+---
+interface Props {
+  app: "editor" | "browser" | "terminal" | "chat" | "notes";
+}
+const { app } = Astro.props;
+const titles = {
+  editor: "Editor",
+  browser: "Browser",
+  terminal: "Terminal",
+  chat: "Chat",
+  notes: "Notes",
+};
+---
+
+<div class="title"><i></i><i></i><i></i><b>{titles[app]}</b></div>
+{
+  app === "editor" && (
+    <pre class="body">{`[layouts.work]
+columns = [2, 1]
+rows = [1, 1]
+aliases = { main = 1 }`}</pre>
+  )
+}
+{app === "terminal" && <pre class="body">{`$ paneleter snapshot save work
+$ paneleter layout next
+$ paneleter focus right`}</pre>}
+{
+  app === "browser" && (
+    <div class="body lines">
+      <u style="width:46%" class="head" />
+      <u style="width:92%" />
+      <u style="width:86%" />
+      <u style="width:58%" />
+      <s />
+      <u style="width:90%" />
+      <u style="width:72%" />
+    </div>
+  )
+}
+{
+  app === "chat" && (
+    <div class="body bubbles">
+      <u style="width:58%" />
+      <u style="width:42%" class="mine" />
+      <u style="width:66%" />
+      <u style="width:34%" class="mine" />
+    </div>
+  )
+}
+{
+  app === "notes" && (
+    <div class="body lines">
+      <u style="width:38%" class="head" />
+      <u style="width:70%" />
+      <u style="width:62%" />
+      <u style="width:76%" />
+    </div>
+  )
+}

@@ -1,0 +1,66 @@
+---
+title: Hotkeys
+description: The starter hotkeys of Paneleter, and how to change them and the activation key.
+---
+
+import HotkeyTable from "../../../components/HotkeyTable.astro";
+
+These are the hotkeys `paneleter config init` creates. Change them on the **Hotkeys** page of the settings window, or in `hotkeys.toml`.
+
+## Place and release
+
+<HotkeyTable match="^toggle$" />
+
+## Focus
+
+<HotkeyTable match="^focus (left|down|up|right)$" />
+
+## Move
+
+<HotkeyTable match="^move (left|down|up|right)$" />
+
+## Swap
+
+<HotkeyTable match="^swap (left|down|up|right)$" />
+
+## Windows in one panel
+
+<HotkeyTable match="^focus stack" />
+
+## Displays
+
+<HotkeyTable match="display" />
+
+## Layouts
+
+<HotkeyTable match="^layout" />
+
+## Panels by number
+
+<HotkeyTable match="(panel|place) \d$" />
+
+A number the current layout does not have does nothing.
+
+## Panels by name
+
+<HotkeyTable match="(panel|place) [a-z]+$" />
+
+## Change them
+
+A line of `hotkeys.toml` binds a hotkey to a command, written as on the [command line](/docs/reference/cli/) without `paneleter`:
+
+```toml
+[bindings]
+"mod-h" = "focus left"
+"ctrl-mod-1" = "place 1"
+```
+
+`mod` is the activation key. Change that one setting and every hotkey written with `mod` follows. It can be a combination, too, if <kbd>Alt</kbd> is taken by your applications. In `config.toml`:
+
+```toml
+activation_key = "alt-cmd"
+```
+
+Files apply as soon as you save them. A hotkey that macOS or another application already uses is reported in the [log](/docs/troubleshooting/#look-at-the-log) and left alone; the others still work.
+
+[Hotkey file](/docs/reference/hotkey-file/) describes the format in full.

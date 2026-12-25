@@ -1,0 +1,69 @@
+---
+title: Layouts and displays
+description: Which layouts each display gets, how to switch between them and how to make your own.
+---
+
+import Layouts from "../../../components/Layouts.astro";
+
+A display gets a family of layouts by its shape and starts with the first of them. <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> goes to the next.
+
+## Wide displays
+
+At least twice as wide as high:
+
+<div class="layouts"><Layouts family="wide" /></div>
+
+## Regular displays
+
+Any other display that is at least as wide as high:
+
+<div class="layouts"><Layouts family="standard" /></div>
+
+## Portrait displays
+
+Higher than wide:
+
+<div class="layouts" style="max-width: 6.5rem"><Layouts family="portrait" /></div>
+
+Turning a display changes its family. Windows stay together with the windows they shared a panel with and go to the panel that covers most of the same area.
+
+## Make a layout
+
+Add one on the **Layouts** page of the settings window, or in `layouts.toml`:
+
+```toml
+[layouts.work]
+columns = [2, 1]
+rows = [1, 1]
+aliases = { main = 1 }
+```
+
+`columns` and `rows` are weights: the first column here is twice as wide as the second. Every column has the same rows. `aliases` names panels, so that `place main` works like `place 1`.
+
+Built-in layouts cannot be changed, only copied under a name of your own.
+
+## Give a display its own layouts
+
+A new layout is used once a display lists it. On the **Displays** page, choose the layouts for a connected display. That adds a rule for this display to `rules.toml`, such as:
+
+```toml
+version = 1
+
+[[display_rules]]
+name = "desk"
+match = [{ field = "name", equals = "DELL U4025QW" }]
+layouts = ["work", "wide"]
+```
+
+The first rule that matches a display decides. The built-in choice by shape applies when none does.
+
+## Gaps and steps
+
+`gap` in `layouts.toml` sets the space around and between panels, `stack` how far windows in one panel stand apart and how many steps there are:
+
+```toml
+gap = { outer = 20, inner = 16 }
+stack = { offset = 12, depth = 4 }
+```
+
+See [Layout definitions](/docs/reference/layout-file/) and [Display policies](/docs/reference/display-policies/) for the details.

@@ -1,0 +1,71 @@
+---
+import type { ComponentProps } from "astro/types";
+import AppWindow from "./AppWindow.astro";
+import { Display, type Family } from "../demo/model.ts";
+import { hints, layoutsOf, place, SCREENS } from "../demo/view.ts";
+
+type App = ComponentProps<typeof AppWindow>["app"];
+
+interface Props {
+  family: Family;
+  /** Each app and the number of its panel, in the order they were placed. */
+  windows: [App, number][];
+  focused?: App;
+  /** What the drawing shows, for someone who does not see it. */
+  label: string;
+  live?: boolean;
+  class?: string;
+}
+const { family, windows, focused, label, live = false, class: className } = Astro.props;
+const display = new Display(
+  SCREENS[family],
+  layoutsOf(family),
+  windows.map(([id, number]) => ({ id, panel: number - 1 })),
+  focused,
+);
+const frames = display.frames();
+const { w, h } = display.screen;
+---
+
+<div
+  class:list={["screen", className]}
+  style={`--w:${w};aspect-ratio:${w}/${h}`}
+  role="img"
+  aria-label={label}
+  data-screen={live ? family : undefined}
+  data-windows={live ? JSON.stringify(display.windows) : undefined}
+  data-focused={live ? display.focused : undefined}
+>
+  {
+    windows.map(([app]) => (
+      <div
+        class:list={["window", app, { focused: app === display.focused }]}
+        data-window={app}
+        style={`${place(frames.get(app)!)};z-index:${display.raised.indexOf(app)}`}
+      >
+        <AppWindow app={app} />
+      </div>
+    ))
+  }
+  {
+    live && (
+      <div class="overlay" data-overlay>
+        {hints(display).map(({ area, focused, title, lines }) => (
+          <div class:list={["panel", { focused }]} style={place(area)}>
+            <div class="card">
+              <b>{title}</b>
+              <dl>
+                {lines.map(({ name, keys }) => (
+                  <>
+                    <dt>{name}</dt>
+                    <dd>{keys}</dd>
+                  </>
+                ))}
+              </dl>
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  }
+</div>

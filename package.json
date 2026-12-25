@@ -1,0 +1,33 @@
+{
+  "name": "paneleter-site",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "fetch": "node scripts/fetch-paneleter.ts",
+    "predev": "npm run fetch",
+    "dev": "astro dev",
+    "prebuild": "npm run fetch",
+    "build": "astro build",
+    "preview": "astro preview",
+    "precheck": "npm run fetch",
+    "check": "astro check",
+    "pretest": "npm run fetch",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "check-links": "node scripts/check-links.ts"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/martian-mono": "^5.3.1",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6",
+    "smol-toml": "^1.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3"
+  }
+}

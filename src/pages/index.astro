@@ -1,0 +1,312 @@
+---
+import "../styles/fonts.css";
+import "../styles/screen.css";
+import "../styles/landing.css";
+import icon from "../assets/icon.svg?raw";
+import Analytics from "../components/Analytics.astro";
+import Keys from "../components/Keys.astro";
+import Layouts from "../components/Layouts.astro";
+import Screen from "../components/Screen.astro";
+import Shot from "../components/Shot.astro";
+import { unpack } from "../install.ts";
+import { repository, tag, version } from "../release.ts";
+
+const title = "Paneleter: a place for every window";
+const description =
+  "A window manager for macOS. Windows go to the panels of a layout chosen for each display, by keyboard or by dragging, and come back to them.";
+const url = Astro.site!.href;
+const image = new URL("/social.png", url).href;
+const mark = icon.replace('viewBox="0 0 1024 1024"', 'viewBox="100 100 824 824" aria-hidden="true"');
+
+const arrows = [
+  { key: "H", direction: "left", sign: "←" },
+  { key: "J", direction: "down", sign: "↓" },
+  { key: "K", direction: "up", sign: "↑" },
+  { key: "L", direction: "right", sign: "→" },
+];
+const untouched = [
+  {
+    name: "Windows you move by hand",
+    text: "Drag or resize a placed window without the key and Paneleter lets go of it. It stays where you put it.",
+  },
+  {
+    name: "Spaces and full screen",
+    text: "They stay with macOS. Each Space has its own windows in the same panels.",
+  },
+  {
+    name: "Windows you never placed",
+    text: "A window belongs to a panel only once you, or a rule you wrote, sent it there.",
+  },
+  {
+    name: "Your applications",
+    text: "Restoring an arrangement moves the windows that are open. It never starts an application.",
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ff9e14" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a2230" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A place for every window, above a wide display with windows in its panels." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // The theme chosen in the documentation holds here too.
+      const kept = typeof localStorage !== "undefined" && localStorage.getItem("starlight-theme");
+      const system = matchMedia("(prefers-color-scheme: dark)");
+      const draw = () =>
+        (document.documentElement.dataset.theme = kept || (system.matches ? "dark" : "light"));
+      draw();
+      system.addEventListener("change", draw);
+    </script>
+    <Analytics />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+      <header>
+        <a class="home" href="/"><Fragment set:html={mark} />Paneleter</a>
+        <nav aria-label="Main">
+          <a href="/docs/">Docs</a>
+          <a href="#install">Install</a>
+          <a href={repository}>GitHub</a>
+        </nav>
+      </header>
+
+      <main id="main">
+        <div class="opening">
+          <h1><span>A place for</span> <span>every window</span></h1>
+          <div>
+            <p>
+              Paneleter is a window manager for macOS. Each display gets a layout that suits its
+              shape. Send windows to its panels with the keyboard or the mouse, and they are there
+              the next time you look.
+            </p>
+            <p class="actions">
+              <a class="button" href="#install">Install {version}</a>
+              <a href="/docs/getting-started/">Getting started</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="demo" id="demo">
+          <Screen
+            live
+            class="at-wide"
+            family="wide"
+            windows={[["editor", 1], ["browser", 2], ["notes", 3], ["chat", 3], ["terminal", 6]]}
+            focused="browser"
+            label="A wide display with three columns of two panels. The editor and the browser each cover a whole column; notes and chat share a panel above the terminal."
+          />
+          <Screen
+            live
+            class="at-tall"
+            family="portrait"
+            windows={[["browser", 1], ["notes", 3], ["chat", 3]]}
+            focused="browser"
+            label="A portrait display with three panels in one column. The browser covers the first two; notes and chat share the last."
+          />
+          <div class="controls">
+            <fieldset>
+              <legend>What the arrows do</legend>
+              {
+                ["Focus", "Move", "Swap"].map((name, i) => (
+                  <label>
+                    <input type="radio" name="verb" value={name.toLowerCase()} checked={i === 1} />
+                    <span>{name}</span>
+                  </label>
+                ))
+              }
+            </fieldset>
+            <div class="arrows">
+              {
+                arrows.map(({ key, direction, sign }) => (
+                  <button type="button" data-go={direction} aria-label={direction} title={`${key} on the keyboard`}>
+                    {sign}
+                  </button>
+                ))
+              }
+            </div>
+            <button type="button" data-panels aria-pressed="false">Show panels</button>
+            <button type="button" class="at-wide" data-next>Next layout</button>
+            <output><code data-command></code></output>
+          </div>
+          <p class="keyboard">
+            Or use the real keys: hold <Keys keys={["Alt"]} /> to see the panels, and press
+            <Keys keys={["H", "J", "K", "L"]} /> with it to focus. Add <Keys keys={["Ctrl"]} /> to
+            move, <Keys keys={["Shift"]} /> to swap. You can also drag a window; here the panels
+            show without holding the key.
+          </p>
+        </div>
+
+        <section class="shapes">
+          <div class="say">
+            <h2>The layout follows the display</h2>
+            <p>
+              Plug in a wide monitor and it gets three columns. A laptop gets two, a display on its
+              side gets one. Where a shape has several layouts, <Keys keys={["Ctrl", "Alt", "Space"]} />
+              switches between them and the windows keep their places.
+            </p>
+            <p>
+              A rule can give one display layouts of its own, and a layout of yours is
+              <a href="/docs/layouts/">a list of column and row weights</a>.
+            </p>
+          </div>
+          <div class="catalog">
+            <div><h3>Wide</h3><div class="row"><Layouts family="wide" /></div></div>
+            <div><h3>Regular</h3><div class="row"><Layouts family="standard" /></div></div>
+            <div><h3>Portrait</h3><div class="row"><Layouts family="portrait" /></div></div>
+          </div>
+        </section>
+
+        <section class="space">
+          <div class="say">
+            <h2>Empty panels are used, then given back</h2>
+            <p>
+              A window grows down over the empty panels below it. Its width and its top edge never
+              change, so what you are reading stays put.
+            </p>
+          </div>
+          <div class="cases">
+            <figure>
+              <Screen
+                family="standard"
+                windows={[["browser", 1], ["editor", 2]]}
+                focused="browser"
+                label="Two windows side by side, each covering a whole column."
+              />
+              <figcaption>One window in each column takes the whole column.</figcaption>
+            </figure>
+            <figure>
+              <Screen
+                family="standard"
+                windows={[["browser", 1], ["editor", 2], ["terminal", 3]]}
+                focused="terminal"
+                label="A terminal in the lower left panel; the browser above it is half as high, and as wide as before."
+              />
+              <figcaption>Place a window below, and the one above makes room.</figcaption>
+            </figure>
+            <figure>
+              <Screen
+                family="standard"
+                windows={[["notes", 1], ["chat", 1], ["browser", 1], ["editor", 2], ["terminal", 4]]}
+                focused="browser"
+                label="Three windows share the left column, each a step further right and down."
+              />
+              <figcaption>
+                Windows in the same panel stand a step apart. <Keys keys={["Alt", "N"]} /> goes to
+                the next one.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="settings">
+          <div class="say">
+            <h2>A settings window over plain files</h2>
+            <p>
+              Everything you change in the window is saved to TOML files at once and takes effect at
+              once. Edit the files instead and the window follows; your comments stay.
+            </p>
+            <p>
+              <a href="/docs/settings/">Settings and files</a>
+            </p>
+          </div>
+          <Shot
+            name="layouts"
+            alt="The Layouts page of the settings window, with a drawing of each built-in layout and a field to add one."
+          />
+        </section>
+
+        <section class="recall">
+          <h2>Save an arrangement, get it back</h2>
+          <div>
+            <p>
+              Paneleter saves where your windows are as you work, and puts the ones still open back
+              when it starts again. Keep other arrangements under a name.
+            </p>
+            <pre><code>{`paneleter snapshot save work
+paneleter snapshot restore work`}</code></pre>
+            <p>
+              <a href="/docs/snapshots/">Snapshots</a> recognise windows that are still open.
+              <a href="/docs/rules/">Window rules</a> place windows by application or title instead.
+            </p>
+          </div>
+        </section>
+
+        <section class="untouched">
+          <h2>What it leaves alone</h2>
+          <dl>
+            {
+              untouched.map(({ name, text }) => (
+                <div>
+                  <dt>{name}</dt>
+                  <dd>{text}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+
+        <section class="install" id="install">
+          <div class="say">
+            <h2>Install</h2>
+            <p>
+              For Macs with Apple silicon. The app is signed by its author but not notarized by
+              Apple, so the last command clears the quarantine macOS puts on the download.
+            </p>
+            <p>
+              Then open Paneleter from Applications in your home folder and allow it under
+              Accessibility in System Settings. <a href="/docs/install/">The installation guide</a>
+              also covers the command line tool, starting at login and updates.
+            </p>
+          </div>
+          <div class="command">
+            <pre tabindex="0"><code>{unpack}</code></pre>
+            <button type="button" data-copy={unpack}>Copy</button>
+          </div>
+        </section>
+      </main>
+    <footer>
+      <p>
+        Paneleter is open source under the
+        <a href={`${repository}/blob/${tag}/LICENSE`}>MIT license</a>.
+      </p>
+      <nav aria-label="Footer">
+        <a href="/docs/">Docs</a>
+        <a href="/docs/concept/">Concept</a>
+        <a href="/docs/privacy/">Privacy</a>
+        <a href={`${repository}/releases`}>Releases</a>
+        <a href={`${repository}/issues`}>Issues</a>
+      </nav>
+    </footer>
+    <script>
+      import { start } from "../demo/live.ts";
+
+      start(document.querySelector<HTMLElement>("#demo")!);
+
+      const copy = document.querySelector<HTMLButtonElement>("[data-copy]")!;
+      copy.addEventListener("click", async () => {
+        copy.textContent = await navigator.clipboard.writeText(copy.dataset.copy!).then(
+          () => "Copied",
+          () => "Not copied",
+        );
+        setTimeout(() => (copy.textContent = "Copy"), 1600);
+      });
+    </script>
+  </body>
+</html>

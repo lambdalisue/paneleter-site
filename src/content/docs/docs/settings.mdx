@@ -1,0 +1,48 @@
+---
+title: Settings and files
+description: The settings window of Paneleter, the files behind it, and the look of borders and panels.
+---
+
+import Shot from "../../../components/Shot.astro";
+
+Open the settings window with **Settings…** in the menu bar item, by opening the app again while it runs, or with `paneleter settings`.
+
+<Shot
+  name="layouts"
+  alt="The Layouts page of the settings window, with a drawing of each built-in layout and a field to add one."
+/>
+
+A change is saved and takes effect at once.
+
+## The files
+
+The window reads and writes the same files you can edit yourself, in `~/.config/paneleter`:
+
+| File | Holds |
+| --- | --- |
+| [`config.toml`](/docs/reference/daemon-config/) | The activation key, borders, colors, and what happens at the start |
+| [`layouts.toml`](/docs/reference/layout-file/) | Your layouts, gaps and steps |
+| [`hotkeys.toml`](/docs/reference/hotkey-file/) | Hotkeys |
+| [`rules.toml`](/docs/reference/rules/) | Display rules and window rules |
+
+The window changes only the values you change in it and keeps your comments. Paneleter watches the files and applies them when you save. If a file has a mistake, it reports it and keeps the settings it had.
+
+Check the files without applying anything:
+
+```sh
+paneleter config check
+```
+
+## Borders
+
+Placed windows have an orange border and the focused one a blue border. Change the colors and widths on the **Borders** page, or turn the borders off there. In `config.toml`:
+
+```toml
+[borders]
+focused_color = "#00A6FF"
+unfocused_color = "#FF9E14"
+focused_width = 6.0
+unfocused_width = 4.0
+```
+
+[Placement indicators](/docs/reference/placement-indicators/#border-settings) lists every border setting. The colors of the panels you see while holding the activation key are [settings too](/docs/reference/interaction/#overlay-settings).

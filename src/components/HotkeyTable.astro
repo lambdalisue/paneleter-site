@@ -1,0 +1,26 @@
+---
+import Keys from "./Keys.astro";
+import { starter } from "../hotkeys.ts";
+
+interface Props {
+  /** Shows the hotkeys whose command matches this pattern. */
+  match: string;
+}
+const pattern = new RegExp(Astro.props.match);
+const hotkeys = starter().filter(({ command }) => pattern.test(command));
+if (hotkeys.length === 0) throw new Error(`no starter hotkey runs ${pattern}`);
+---
+
+<table>
+  <thead><tr><th>Hotkey</th><th>Command</th></tr></thead>
+  <tbody>
+    {
+      hotkeys.map(({ keys, command }) => (
+        <tr>
+          <td><Keys {keys} /></td>
+          <td><code>{command}</code></td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
