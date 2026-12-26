@@ -27,6 +27,7 @@ The site describes the latest release of Paneleter, not its `main`. No text is k
 | Reference, Concept | Paneleter's `docs/spec/` and `docs/concept.md`, read at the latest release's tag by `src/reference.ts` when the site is built |
 | Starter hotkeys | The file `paneleter config init` writes, read at the same tag by `src/hotkeys.ts` |
 | Version and download commands | The tag, in `src/release.ts` and `src/install.ts` |
+| Homebrew commands | `src/install.ts`; the cask itself is in [lambdalisue/homebrew-tap](https://github.com/lambdalisue/homebrew-tap) |
 | Introduction, guides, landing page | Here, in the words of a user |
 
 A guide says how to get something done and links to the reference for the complete rules; it does not repeat a table of settings. When a release changes what a guide describes, change the guide with or after that release.

@@ -8,7 +8,7 @@ import Keys from "../components/Keys.astro";
 import Layouts from "../components/Layouts.astro";
 import Screen from "../components/Screen.astro";
 import Shot from "../components/Shot.astro";
-import { unpack } from "../install.ts";
+import { homebrew } from "../install.ts";
 import { repository, tag, version } from "../release.ts";
 
 const title = "Paneleter: a place for every window";
@@ -266,18 +266,19 @@ paneleter snapshot restore work`}</code></pre>
           <div class="say">
             <h2>Install</h2>
             <p>
-              For Macs with Apple silicon. The app is signed by its author but not notarized by
-              Apple, so the last command clears the quarantine macOS puts on the download.
+              Paneleter runs on Macs with Apple silicon and macOS 13 or later. Install it with
+              <a href="https://brew.sh">Homebrew</a>, or
+              <a href="/docs/install/#by-hand">download it by hand</a>.
             </p>
             <p>
-              Then open Paneleter from Applications in your home folder and allow it under
-              Accessibility in System Settings. <a href="/docs/install/">The installation guide</a>
-              also covers the command line tool, starting at login and updates.
+              Then open Paneleter from Applications and allow it under Accessibility in System
+              Settings. <a href="/docs/install/">The installation guide</a> also covers the starter
+              hotkeys, starting at login and updates.
             </p>
           </div>
           <div class="command">
-            <pre tabindex="0"><code>{unpack}</code></pre>
-            <button type="button" data-copy={unpack}>Copy</button>
+            <pre tabindex="0"><code>{homebrew}</code></pre>
+            <button type="button" data-copy={homebrew}>Copy</button>
           </div>
         </section>
       </main>
