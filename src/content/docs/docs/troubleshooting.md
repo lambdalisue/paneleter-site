@@ -13,7 +13,7 @@ It checks the settings files, tells where they are, whether Paneleter is running
 
 ## macOS refuses to open the app
 
-The download is still quarantined. Clear it:
+If you [unpacked it by hand](/docs/install/#by-hand), the download is still quarantined; Homebrew clears that by itself. Clear it with:
 
 ```sh
 xattr -dr com.apple.quarantine ~/Applications/Paneleter.app
