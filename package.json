@@ -20,7 +20,7 @@
     "@astrojs/starlight": "^0.43.4",
     "@fontsource-variable/anybody": "^5.3.1",
     "@fontsource-variable/hanken-grotesk": "^5.3.1",
-    "@fontsource-variable/martian-mono": "^5.3.1",
+    "@fontsource-variable/martian-mono": "^6.0.0",
     "astro": "^7.5.3",
     "sharp": "^0.35.6",
     "smol-toml": "^1.9.1"
